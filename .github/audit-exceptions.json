@@ -2,10 +2,28 @@
   "_about": "Dated exceptions for the dev-tooling npm audit (scripts/audit_exceptions.mjs). Each names one advisory and the package it is reported in, and ends on `expires` (the first date it no longer applies), so the audit fails again by itself. The production audit never reads this file.",
   "exceptions": [
     {
-      "advisory": "GHSA-g3hv-75wg-m249",
+      "advisory": "GHSA-ghv9-86vm-4v8m",
+      "package": "cross-spawn",
+      "expires": "2026-12-13",
+      "reason": "Dev tooling only: cross-spawn 7.0.6 under eslint (production audit clean; the site does not ship it, and the advisories concern Windows batch-file spawning while CI runs on Linux). The fix, cross-spawn 7.1.2, was published 2026-11-29; the 14-day pinning rule allows it from 2026-12-13 (Dependabot PR #127 carries it). On that date take 7.1.2 and remove this exception."
+    },
+    {
+      "advisory": "GHSA-m6qr-m48x-3xhh",
+      "package": "cross-spawn",
+      "expires": "2026-12-13",
+      "reason": "Dev tooling only: cross-spawn 7.0.6 under eslint (production audit clean; the site does not ship it, and the advisories concern Windows batch-file spawning while CI runs on Linux). The fix, cross-spawn 7.1.2, was published 2026-11-29; the 14-day pinning rule allows it from 2026-12-13 (Dependabot PR #127 carries it). On that date take 7.1.2 and remove this exception."
+    },
+    {
+      "advisory": "GHSA-w3gc-668g-rf8f",
+      "package": "cross-spawn",
+      "expires": "2026-12-13",
+      "reason": "Dev tooling only: cross-spawn 7.0.6 under eslint (production audit clean; the site does not ship it, and the advisories concern Windows batch-file spawning while CI runs on Linux). The fix, cross-spawn 7.1.2, was published 2026-11-29; the 14-day pinning rule allows it from 2026-12-13 (Dependabot PR #127 carries it). On that date take 7.1.2 and remove this exception."
+    },
+    {
+      "advisory": "GHSA-3924-r96c-gp9w",
       "package": "minimatch",
-      "expires": "2026-11-10",
-      "reason": "Dev tooling only: the minimatch 10.2.6 nested under eslint and @eslint/config-array (production audit clean; the site does not ship it). The only fix, minimatch 11.0.1, was published 2026-10-27; the 14-day pinning rule allows it from 2026-11-10, and it is outside eslint's ^10 range. On that date, pin it (an npm override, if eslint passes with it) or take an eslint release that depends on it, and remove this exception."
+      "expires": "2026-12-14",
+      "reason": "Dev tooling only: minimatch 11.0.9 under eslint, pinned by an npm override as the oldest release that fixes GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (production audit clean). The fix for this low-severity advisory, minimatch 11.0.10, was published 2026-11-30; the 14-day pinning rule allows it from 2026-12-14. On that date move the override to 11.0.10 (or drop it once eslint's range resolves to a fixed release) and remove this exception."
     }
   ]
 }
