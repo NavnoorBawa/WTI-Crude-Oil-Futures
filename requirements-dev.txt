@@ -6,7 +6,7 @@
 mypy==2.4.1
 pandas-stubs==3.1.0.261029
 scipy-stubs==1.18.1.1
-types-requests==2.33.0.20261006
+types-requests==2.33.0.20261030
 
 # Property-based tests (tests/test_properties.py) and coverage
 hypothesis==6.170.15
