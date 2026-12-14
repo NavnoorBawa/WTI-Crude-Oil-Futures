@@ -591,6 +591,37 @@ class WorkflowGuardTest(unittest.TestCase):
         issue_step = jobs["health"][jobs["health"].index("- name: Open, update or close the health issue"):]
         self.assertRegex(issue_step[:issue_step.index("run: |")], r"\n\s+if: inputs\.now == ''\n")
 
+    def test_cadence_only_dispatches_and_cannot_loop_without_its_wait(self):
+        # cadence.yml keeps the refresh cadence with dispatches (GitHub delays and drops scheduled runs).
+        # Its one job holds actions: write and nothing else, waits on the refresh-cadence environment's
+        # timer, and starts nothing while the last Refresh run is younger than MIN_AGE_MINUTES, so an
+        # environment without a timer stops the chain instead of dispatching in a loop.
+        source = (WORKFLOW_DIRECTORY / "cadence.yml").read_text(encoding="utf-8")
+        top_level = source[:source.index("\njobs:")]
+        self.assertEqual(_permissions(top_level, 0).strip(), "{}")
+        jobs = _jobs(source)
+        self.assertEqual(list(jobs), ["next"])
+        self.assertEqual(" ".join(_permissions(jobs["next"], 4).split()), "actions: write")
+        self.assertIn("    environment: refresh-cadence\n", jobs["next"])
+        self.assertNotRegex(jobs["next"], r"(?m)^\s*(?:-\s*)?uses:", "the job runs no action, not even checkout")
+        self.assertIn("    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'",
+                      jobs["next"])
+        self.assertIn("cancel-in-progress: true", top_level)
+        # It restarts after every Refresh run, whatever started that run.
+        refresh_name = (WORKFLOW_DIRECTORY / "refresh.yml").read_text(encoding="utf-8").split("\n", 1)[0]
+        listed = re.search(r"workflow_run:\n\s+workflows: \[(.*)\]", source).group(1)
+        self.assertEqual(listed.strip().strip('"'), refresh_name.removeprefix("name: "))
+        (command,) = _shell_run_blocks(jobs["next"])
+        self.assertEqual(re.findall(r"gh workflow run (\S+)", command),
+                         ["cadence.yml", "refresh.yml", "price.yml", "cadence.yml"])
+        self.assertNotRegex(command, r"\bgit\s+(push|commit)\b|\bgh\s+(issue|pr|api)\b|\bpython")
+        minimum = int(re.search(r"MIN_AGE_MINUTES: '(\d+)'", jobs["next"]).group(1))
+        self.assertGreaterEqual(minimum, 180)
+        # The age check comes before any dispatch and ends the job without one.
+        guard = command.index('if [ "${age}" -lt "${MIN_AGE_MINUTES}" ]; then')
+        self.assertLess(guard, command.index("gh workflow run"))
+        self.assertNotIn("gh workflow run", command[guard:command.index("\n            fi", guard)])
+
     def test_dependabot_groups_leave_majors_to_their_own_prs(self):
         # A major bump (e.g. one half of the upload/download-artifact pair) must not ride along in
         # a routine grouped PR. Only the react group takes majors: its packages move in lockstep.

@@ -153,7 +153,13 @@ flowchart TB
   every 4 hours and the quote every 15 minutes, and either can land late or be skipped. The
   dashboard dates what it displays rather than assuming a cadence: the top bar gives the snapshot's
   age and turns amber once a refresh is overdue, the quote carries its exchange time, and each
-  section names its sample.
+  section names its sample. Since December 2026 GitHub has run the 4-hourly schedule only once or
+  twice a day, so `.github/workflows/cadence.yml` keeps the cadence with dispatches, which the
+  scheduler does not hold back: after every Refresh run on main it waits on the `refresh-cadence`
+  environment's wait timer (240 minutes, no runner used), then starts Refresh, the live price and
+  its own next wait. It holds only `actions: write`, and it starts nothing while the last Refresh
+  run is under 210 minutes old, so a missing timer stops the chain instead of looping; the
+  schedules stay as a backup.
 - **Failures announce themselves.** `.github/workflows/health.yml` runs daily and after every
   Refresh and Reproduce run on main (never for a pull request's run). `scripts/record_health.py`
   reads copies of the record on `live-data` and of `data.json` on `gh-pages`, fetched with `gh`,

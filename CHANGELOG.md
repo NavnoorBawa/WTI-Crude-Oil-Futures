@@ -92,6 +92,14 @@ backs the new one.
 
 ### Engineering
 
+- **The refresh cadence no longer depends on GitHub's scheduler.** GitHub has delayed and dropped
+  more scheduled runs every week: Refresh asks for six runs a day and got about four in September
+  and October but one or two in December, with gaps of up to 28 hours, and each gap over 18 hours
+  opened Health's issue until the next run landed. The new `cadence.yml` waits on the
+  `refresh-cadence` environment's 240-minute wait timer after every Refresh run on main, then
+  dispatches Refresh, the live price and its own next wait. It holds only `actions: write`, starts
+  nothing while the last Refresh run is under 210 minutes old (so it cannot loop when the timer is
+  missing), and leaves the schedules in place as a backup (`tests/test_workflow_guards.py`).
 - **The jump palette loads on demand.** Its list of everything it can reach and its ranking moved
   from `src/app/commands.js` to `src/app/paletteCommands.js`, loaded with the palette (lazily,
   then preloaded when the page is idle), so the first screen's scripts are 12.8 kB smaller (3.0 kB
