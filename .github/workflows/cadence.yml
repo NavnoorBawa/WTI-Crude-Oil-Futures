@@ -1,0 +1,70 @@
+name: Keep the refresh cadence
+
+# GitHub delays and drops scheduled runs, and in this repository it has done so more every week:
+# the Refresh schedule asks for six runs a day and got about four in September and October, but
+# only one or two a day in December, with gaps of up to 28 hours (the Health daily check now fires
+# 7 to 15 hours after its slot). Each gap over 18 hours opens Health's "Live pipeline needs
+# attention" issue until the next run lands. A workflow_dispatch is not queued behind the scheduler,
+# so this workflow keeps the cadence with dispatches instead: it waits, then starts Refresh and the
+# live price, then starts itself again. The schedules in refresh.yml and price.yml stay as a backup.
+#
+# The wait is the `refresh-cadence` environment's wait timer (Settings > Environments, 240 minutes):
+# a job held by a wait timer uses no runner. Without the timer the job runs at once, sees a Refresh
+# run younger than MIN_AGE_MINUTES and starts nothing, so a missing timer stops the chain rather
+# than looping; the backup schedules then carry on as before. Every completed Refresh run on main
+# restarts the chain, and the concurrency group keeps one waiting run at a time.
+#
+# The job holds only actions: write, to dispatch the three workflows. It checks nothing out, installs
+# nothing, and runs only the preinstalled gh CLI.
+
+on:
+  workflow_run:
+    workflows: ["Refresh frozen dashboard"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: refresh-cadence
+  cancel-in-progress: true
+
+jobs:
+  next:
+    # A pull request's run (a fork's branch can be named main too) says nothing about main.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: refresh-cadence
+    permissions:
+      actions: write
+    steps:
+      - name: Start Refresh, the live price and the next wait
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MIN_AGE_MINUTES: '210'
+        run: |
+          set -euo pipefail
+          latest="$(gh run list --workflow refresh.yml --branch main --limit 20 \
+            --json createdAt,status,event \
+            --jq '[.[] | select(.event != "pull_request" and .event != "pull_request_target")] | first // empty')"
+          if [ -n "${latest}" ]; then
+            created="$(jq -r .createdAt <<< "${latest}")"
+            status="$(jq -r .status <<< "${latest}")"
+            age=$(( ( $(date -u +%s) - $(date -u -d "${created}" +%s) ) / 60 ))
+            if [ "${age}" -lt "${MIN_AGE_MINUTES}" ]; then
+              echo "::notice title=Too soon::The last Refresh run started ${age} minutes ago (less than ${MIN_AGE_MINUTES}); nothing started. If this follows every Refresh, the refresh-cadence environment has no wait timer."
+              exit 0
+            fi
+            if [ "${status}" != "completed" ]; then
+              echo "A Refresh run is ${status}; its completion restarts this chain, so only the next wait is started."
+              gh workflow run cadence.yml --ref main
+              exit 0
+            fi
+          fi
+          gh workflow run refresh.yml --ref main
+          gh workflow run price.yml --ref main
+          gh workflow run cadence.yml --ref main
