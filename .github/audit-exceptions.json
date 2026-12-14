@@ -18,12 +18,6 @@
       "package": "cross-spawn",
       "expires": "2026-12-13",
       "reason": "Dev tooling only: cross-spawn 7.0.6 under eslint (production audit clean; the site does not ship it, and the advisories concern Windows batch-file spawning while CI runs on Linux). The fix, cross-spawn 7.1.2, was published 2026-11-29; the 14-day pinning rule allows it from 2026-12-13 (Dependabot PR #127 carries it). On that date take 7.1.2 and remove this exception."
-    },
-    {
-      "advisory": "GHSA-3924-r96c-gp9w",
-      "package": "minimatch",
-      "expires": "2026-12-14",
-      "reason": "Dev tooling only: minimatch 11.0.9 under eslint, pinned by an npm override as the oldest release that fixes GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (production audit clean). The fix for this low-severity advisory, minimatch 11.0.10, was published 2026-11-30; the 14-day pinning rule allows it from 2026-12-14. On that date move the override to 11.0.10 (or drop it once eslint's range resolves to a fixed release) and remove this exception."
     }
   ]
 }
