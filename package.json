@@ -37,7 +37,7 @@
     "vite": "8.3.8"
   },
   "overrides": {
-    "minimatch": "11.0.9",
+    "minimatch": "11.0.10",
     "@eslint/config-array": "0.23.6"
   }
 }
