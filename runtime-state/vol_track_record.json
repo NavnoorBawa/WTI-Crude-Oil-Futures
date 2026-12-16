@@ -2232,9 +2232,36 @@
       "base_session": "2026-12-08",
       "target_start": "2026-12-09",
       "target_end": "2026-12-15",
-      "status": "pending",
-      "realized_pct": null,
-      "previous_sha256": "c054ecba4ef1ea0d514db0d294b5ac6f714efd3089ca3268c75c8b8ba955518a"
+      "status": "resolved",
+      "realized_pct": 44.2725,
+      "previous_sha256": "c054ecba4ef1ea0d514db0d294b5ac6f714efd3089ca3268c75c8b8ba955518a",
+      "resolved_at": "2026-12-16T15:22:39.193407Z",
+      "closes": [
+        [
+          "2026-12-08",
+          82.29
+        ],
+        [
+          "2026-12-09",
+          82.01
+        ],
+        [
+          "2026-12-10",
+          81.91
+        ],
+        [
+          "2026-12-11",
+          77.2
+        ],
+        [
+          "2026-12-14",
+          77.52
+        ],
+        [
+          "2026-12-15",
+          76.08
+        ]
+      ]
     },
     {
       "as_of": "2026-12-08",
@@ -2461,6 +2488,51 @@
       "realized_pct": null,
       "previous_sha256": "1f5a954b6042d46181ed06007bd243896c74dcba0b6ad2f5d8b59b338c1381c9",
       "closed_at": "2026-12-16T03:43:33.691380Z"
+    },
+    {
+      "as_of": "2026-12-15",
+      "issued_at": "2026-12-16T15:22:35.883464Z",
+      "recorded_at": "2026-12-16T15:22:39.193407Z",
+      "sealed_at": "2026-12-16T15:23:04.900795Z",
+      "frozen_at": "2026-12-16T15:22:38.751444+00:00",
+      "contract": "CLF27",
+      "model_version": "har-iv/2",
+      "model": "HAR-IV (RV5,RV22,RV66,OVX)",
+      "forecast_pct": 38.3,
+      "median_pct": 32.2,
+      "prob_vol_rises_pct": 21.7,
+      "direction": "FALLING",
+      "rv5_pct": 44.27,
+      "lo80_pct": 18.3,
+      "hi80_pct": 51.5,
+      "inputs": {
+        "ovx": 40.11,
+        "ovx_last_print": "2026-12-15",
+        "ovx_session": "2026-12-14",
+        "ovx_source": "yahoo ^OVX",
+        "rv22_pct": 38.87,
+        "rv5_pct": 44.27,
+        "rv66_pct": 44.26
+      },
+      "coefficients": [
+        -4.906491,
+        0.037831,
+        0.166335,
+        -0.150382,
+        1.039857
+      ],
+      "smearing_factor": 1.4116,
+      "challenger": {
+        "key": "har_iv_range",
+        "forecast_pct": 37.0,
+        "median_pct": 31.3
+      },
+      "base_session": "2026-12-16",
+      "target_start": "2026-12-17",
+      "target_end": "2026-12-23",
+      "status": "pending",
+      "realized_pct": null,
+      "previous_sha256": "afe987269fcaac4bfc3cf71559aa5223de1d445e53a77b707d6444bcb7ac3473"
     }
   ]
 }
