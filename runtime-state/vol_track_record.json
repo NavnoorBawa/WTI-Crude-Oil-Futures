@@ -2530,9 +2530,10 @@
       "base_session": "2026-12-16",
       "target_start": "2026-12-17",
       "target_end": "2026-12-23",
-      "status": "pending",
+      "status": "skipped_roll",
       "realized_pct": null,
-      "previous_sha256": "afe987269fcaac4bfc3cf71559aa5223de1d445e53a77b707d6444bcb7ac3473"
+      "previous_sha256": "afe987269fcaac4bfc3cf71559aa5223de1d445e53a77b707d6444bcb7ac3473",
+      "closed_at": "2026-12-16T23:03:27.515657Z"
     }
   ]
 }
