@@ -2304,9 +2304,36 @@
       "base_session": "2026-12-09",
       "target_start": "2026-12-10",
       "target_end": "2026-12-16",
-      "status": "pending",
-      "realized_pct": null,
-      "previous_sha256": "4275b2d2a04686d5cb1495922246482c2afc35ea32fb5247efb36e63c89c6df5"
+      "status": "resolved",
+      "realized_pct": 48.8475,
+      "previous_sha256": "4275b2d2a04686d5cb1495922246482c2afc35ea32fb5247efb36e63c89c6df5",
+      "resolved_at": "2026-12-17T15:04:41.265554Z",
+      "closes": [
+        [
+          "2026-12-09",
+          82.01
+        ],
+        [
+          "2026-12-10",
+          81.91
+        ],
+        [
+          "2026-12-11",
+          77.2
+        ],
+        [
+          "2026-12-14",
+          77.52
+        ],
+        [
+          "2026-12-15",
+          76.08
+        ],
+        [
+          "2026-12-16",
+          78.34
+        ]
+      ]
     },
     {
       "as_of": "2026-12-09",
@@ -2576,9 +2603,10 @@
       "base_session": "2026-12-17",
       "target_start": "2026-12-18",
       "target_end": "2026-12-24",
-      "status": "pending",
+      "status": "skipped_roll",
       "realized_pct": null,
-      "previous_sha256": "2e4a74e821b4c612f55620f77ea52c9b75ffa96f808d40df633ac0aca2bea420"
+      "previous_sha256": "2e4a74e821b4c612f55620f77ea52c9b75ffa96f808d40df633ac0aca2bea420",
+      "closed_at": "2026-12-17T15:04:41.265554Z"
     }
   ]
 }
