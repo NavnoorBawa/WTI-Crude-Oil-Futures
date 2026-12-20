@@ -4,19 +4,19 @@
 
 # Static typing (mypy strict scope is set in pyproject.toml)
 mypy==2.4.1
-pandas-stubs==3.1.0.261029
+pandas-stubs==3.1.2.261202
 scipy-stubs==1.18.1.1
 types-requests==2.33.0.20261006
 
 # Property-based tests (tests/test_properties.py) and coverage
-hypothesis==6.170.15
-coverage==7.17.3
+hypothesis==6.170.30
+coverage==7.18.0
 
 # Generated documentation: README/model-card/datasheet numbers (cog) and figures (matplotlib)
 cogapp==3.6.1
 matplotlib==3.11.2
 
 # Lint, security scan and dependency audit (the same versions the Tests workflow gates on)
-ruff==0.17.5
+ruff==0.17.6
 bandit==1.9.4
 pip-audit==2.10.1
