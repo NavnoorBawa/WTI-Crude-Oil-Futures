@@ -1,1 +1,1 @@
-{"price": 81.25, "prev_close": null, "change_pct": null, "contract": "CLG27", "fetched_at": "2026-12-24T00:19:27.481195+00:00", "market_time": "2026-12-24T00:09:00Z", "source": "freeze snapshot (CL=F)"}
+{"price": 81.16, "prev_close": 81.29, "change_pct": -0.16, "contract": "CLG27", "fetched_at": "2026-12-24T11:27:28.296747+00:00", "market_time": "2026-12-24T11:17:12Z", "source": "freeze snapshot (CL=F)"}
