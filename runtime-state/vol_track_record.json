@@ -2960,6 +2960,51 @@
       "status": "pending",
       "realized_pct": null,
       "previous_sha256": "f815aa23dd9afd9c295d7bd58b3ec2874c7d5c839dc4450af92b24a4091b01be"
+    },
+    {
+      "as_of": "2026-12-28",
+      "issued_at": "2026-12-29T12:28:42.411733Z",
+      "recorded_at": "2026-12-29T12:28:56.683601Z",
+      "sealed_at": "2026-12-29T12:29:28.942437Z",
+      "frozen_at": "2026-12-29T12:28:56.215641+00:00",
+      "contract": "CLG27",
+      "model_version": "har-iv/2",
+      "model": "HAR-IV (RV5,RV22,RV66,OVX)",
+      "forecast_pct": 34.8,
+      "median_pct": 29.3,
+      "prob_vol_rises_pct": 32.7,
+      "direction": "FALLING",
+      "rv5_pct": 35.13,
+      "lo80_pct": 16.6,
+      "hi80_pct": 47.4,
+      "inputs": {
+        "ovx": 36.79,
+        "ovx_last_print": "2026-12-28",
+        "ovx_session": "2026-12-24",
+        "ovx_source": "yahoo ^OVX",
+        "rv22_pct": 38.84,
+        "rv5_pct": 35.13,
+        "rv66_pct": 43.63
+      },
+      "coefficients": [
+        -4.897266,
+        0.037853,
+        0.166346,
+        -0.148491,
+        1.038002
+      ],
+      "smearing_factor": 1.4112,
+      "challenger": {
+        "key": "har_iv_range",
+        "forecast_pct": 32.9,
+        "median_pct": 27.8
+      },
+      "base_session": "2026-12-29",
+      "target_start": "2026-12-30",
+      "target_end": "2027-01-06",
+      "status": "pending",
+      "realized_pct": null,
+      "previous_sha256": "763bef85fda738966ced7aa2872a2b8a19ae3ee83e047cd8957ff65a9c4e90de"
     }
   ]
 }
