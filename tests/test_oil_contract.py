@@ -41,6 +41,8 @@ class ContractLabelTest(unittest.TestCase):
         requested = []
 
         def fake_history(symbol, **kwargs):
+            # Yahoo returns no bars for CME futures over a span of 7 days or less (since 2026-12-30).
+            self.assertEqual(kwargs.get("period"), oil.QUOTE_HISTORY_PERIOD)
             requested.append(symbol)
             response = responses.get(symbol)
             if isinstance(response, Exception):
