@@ -38,6 +38,12 @@ backs the new one.
 
 ### Data
 
+- **The contract quote reads a month of daily bars, not five days.** Since 2026-12-30 Yahoo's chart
+  endpoint returns no bars for CME Group futures (CL=F and the `.NYM` contracts) when a request spans
+  7 days or less, which yfinance reports as "possibly delisted", so every Refresh failed at the freeze
+  from 2026-12-30 22:03 UTC and the site kept the snapshot frozen at 16:04 UTC that day. `backend/oil.py` now requests
+  `QUOTE_HISTORY_PERIOD` ("1mo") for the quote and the contracts' own histories; only the latest bars
+  are read, so nothing else changes. `tests/test_oil_contract.py` pins the window.
 - **A second source for the CL=F prices, and a roll audit.** Copies of the committed EIA files
   (contracts 1 and 2, final through 2024-04-05, and Cushing spot) are now pinned in the snapshot's
   manifest (`python -m backend.market_data --add-eia`; the three existing files and their digests

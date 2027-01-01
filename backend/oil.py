@@ -124,6 +124,14 @@ def _as_utc_datetime(value) -> Optional[datetime]:
     return stamp.to_pydatetime()
 
 
+# Window of the daily history the contract quote is read from. Since 2026-12-30 Yahoo's chart endpoint
+# returns no bars for CME Group futures (CL=F and the '.NYM' contracts) when a request spans 7 days or
+# less (yfinance issue 3208; meta carries isCMEFuture and no timestamps, which yfinance logs as
+# "possibly delisted"), so a '5d' request fails every freeze. A month spans the threshold with room to
+# spare; only the latest bars are read, so the longer window changes nothing else.
+QUOTE_HISTORY_PERIOD = "1mo"
+
+
 def _yf_history_with_retry(symbol, *, period, interval, timeout, max_attempts=3, base_delay=2.0):
     """Fetch yfinance history, retrying ONLY on transient Yahoo rate-limit errors with backoff.
 
@@ -397,7 +405,7 @@ def _contract_history(contract):
     """Recent daily history of one specific contract from its own '.NYM' symbol (None when unavailable)."""
     symbol = contract_calendar.yahoo_symbol(*contract)
     try:
-        return _yf_history_with_retry(symbol, period="5d", interval="1d", timeout=10)
+        return _yf_history_with_retry(symbol, period=QUOTE_HISTORY_PERIOD, interval="1d", timeout=10)
     except Exception as exc:
         logger.warning("History for %s unavailable (%s)", symbol, type(exc).__name__)
         return None
@@ -588,7 +596,7 @@ def get_current_wti_contract(force_refresh: bool = False):
     # Always try CL=F first as it's the most reliable continuous contract
     try:
         logger.info("🔍 Fetching WTI data from CL=F (continuous front-month contract)")
-        validation_data = _yf_history_with_retry("CL=F", period="5d", interval="1d", timeout=10)
+        validation_data = _yf_history_with_retry("CL=F", period=QUOTE_HISTORY_PERIOD, interval="1d", timeout=10)
         latest = _latest_close(validation_data, now)
         if latest is None:
             logger.error("❌ CL=F returned no finite closes")
@@ -626,7 +634,7 @@ def get_current_wti_contract(force_refresh: bool = False):
                 if probe_index > 0:
                     time.sleep(0.4)
                 logger.info(f"🔍 Trying specific WTI contract: {symbol}")
-                validation_data = _yf_history_with_retry(symbol, period="5d", interval="1d", timeout=8)
+                validation_data = _yf_history_with_retry(symbol, period=QUOTE_HISTORY_PERIOD, interval="1d", timeout=8)
             payload = _contract_quote_payload(
                 validation_data, contract, now,
                 quote_symbol=symbol, data_source='yfinance_specific', spliced_series=False,
